@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Beyond The Celestial Viel</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+
+    /* Fixed galaxy background */
+    background:
+    linear-gradient(rgba(5, 5, 25, 0.72),
+                    rgba(5, 5, 25, 0.85)),
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564")
+    center center / cover fixed;
+
+}
+
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 10, 35, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #b9a4ff;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 25px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #8064d9;
+    box-shadow: 0 0 15px #8064d9;
+}
+
+
+section {
+    min-height: 100vh;
+    padding: 120px 8% 70px;
+    display: none;
+    animation: fadeIn 0.7s ease;
+}
+
+section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    color: #d5c5ff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px #8064d9;
+}
+
+h2 {
+    color: #c9b5ff;
+    margin-bottom: 15px;
+    font-size: 30px;
+}
+
+h3 {
+    color: #d7c8ff;
+    margin-bottom: 12px;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e4e1f5;
+}
+
+
+#home {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#home p {
+    max-width: 750px;
+    font-size: 18px;
+}
+
+.main-btn {
+    margin-top: 30px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #8064d9;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: #a18aff;
+    transform: scale(1.06);
+    box-shadow: 0 0 20px #a18aff;
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.intro {
+    max-width: 850px;
+    margin-bottom: 35px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(20, 20, 55, 0.8);
+    border: 1px solid rgba(180, 160, 255, 0.3);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px rgba(150, 120, 255, 0.5);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content p {
+    font-size: 14px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin: 35px 0;
+    background: rgba(20, 20, 55, 0.8);
+    padding: 25px;
+    border-radius: 20px;
+}
+
+.feature img {
+    width: 30%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+    
+}
+
+.feature-text {
+    flex: 1;
+}
+
+.trivia-box {
+    background: rgba(35, 25, 75, 0.85);
+    border: 1px solid #a18aff;
+    padding: 35px;
+    border-radius: 20px;
+    max-width: 750px;
+    margin-top: 30px;
+}
+
+#answer {
+    display: none;
+    margin-top: 20px;
+    color: #b9f5ff;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #c5bbdf;
+    background: rgba(10, 10, 35, 0.9);
+}
+
+@media (max-width: 800px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 8px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+        padding: 9px;
+    }
+
+    section {
+        padding: 150px 6% 50px;
+    }
+
+    .feature {
+        flex-direction: column;
+    }
+
+    .feature img {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<nav>
+    <div class="logo">✦ BEYOND THE STARS</div>
+
+    <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#solar">Solar System</a>
+        <a href="#galaxies">Stars & Galaxies</a>
+        <a href="#exploration">Exploration</a>
+        <a href="#trivia">Space Trivia</a>
+    </div>
+</nav>
+
+
+
+<section id="home" class="active">
+
+    <h1>Beyond The Celestial Viel</h1>
+
+    <p>
+        Welcome, a journey through the
+         wonders of our universe. From the magnificent planets
+        of our Solar System to the distant galaxies millions
+        of light-years away, space holds countless mysteries
+        waiting to be discovered. Explore the beauty, science,
+        and fascinating wonders of the cosmos with us.
+    </p>
+
+    <button class="main-btn"
+    onclick="showSection('solar')">
+        Start Exploring ✦
+    </button>
+
+</section>
+
+
+<section id="solar">
+
+<div class="container">
+
+    <h1>The Solar System</h1>
+
+    <p class="intro">
+        Our Solar System consists of the Sun and eight planets
+        that orbit around it. Each planet has unique features,
+        environments, and characteristics that make it special.
+        Let's discover them!
+    </p>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\mercury.jpg">
+           
+            <div class="card-content">
+                <h3>1. Mercury</h3>
+                <p>
+                    Mercury is the smallest planet and the
+                    closest planet to the Sun. It has an
+                    extremely thin atmosphere.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\venus.jpg"
+           
+            <div class="card-content">
+                <h3>2. Venus</h3>
+                <p>
+                    Venus is the hottest planet in our
+                    Solar System because of its thick
+                    atmosphere that traps heat.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\earth.jpg"
+            
+            <div class="card-content">
+                <h3>3. Earth</h3>
+                <p>
+                    Earth is our home planet. It is the only
+                    known planet to support life and has
+                    abundant liquid water.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\mars.jpg"
+            
+            <div class="card-content">
+                <h3>4. Mars</h3>
+                <p>
+                    Mars is known as the Red Planet because
+                    of iron minerals in its soil that give
+                    its surface a reddish color.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\jupiter.jpg"
+        
+            <div class="card-content">
+                <h3>5. Jupiter</h3>
+                <p>
+                    Jupiter is the largest planet in the
+                    Solar System. It is famous for its
+                    enormous Great Red Spot.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\saturn.jpg"
+            
+            <div class="card-content">
+                <h3>6. Saturn</h3>
+                <p>
+                    Saturn is famous for its spectacular
+                    rings made mostly of ice, rock, and
+                    dust particles.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\uranus.jpg"
+     
+            <div class="card-content">
+                <h3>7. Uranus</h3>
+                <p>
+                    Uranus is an ice giant with a blue-green
+                    color. It rotates on its side compared
+                    to most other planets.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\neptune.jpg"
+           
+            <div class="card-content">
+                <h3>8. Neptune</h3>
+                <p>
+                    Neptune is the farthest planet from
+                    the Sun. It is known for its deep
+                    blue color and powerful winds.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+
+
+<section id="galaxies">
+
+<div class="container">
+
+    <h1>Stars and Galaxies</h1>
+
+    <div class="feature">
+
+        <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\stars.jpg"
+       
+
+        <div class="feature-text">
+            <h2>How Are Stars Formed?</h2>
+
+            <p>
+                Stars begin forming inside enormous clouds
+                of gas and dust called nebulae. Gravity
+                pulls the materials together, causing the
+                center to become hotter and denser. When
+                the core becomes hot enough, nuclear fusion
+                begins, producing energy and light.
+                A new star is born!
+            </p>
+        </div>
+    </div>
+
+    <h2>Discover Two Famous Galaxies</h2>
+
+    <div class="feature">
+
+        <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\milkyway.jpg"
+        
+
+        <div class="feature-text">
+            <h2>The Milky Way</h2>
+
+            <p>
+                The Milky Way is the galaxy where our Solar
+                System is located. It is a barred spiral
+                galaxy containing billions of stars, gas,
+                and dust. Our Sun is just one of its many
+                stars.
+            </p>
+        </div>
+    </div>
+
+    <div class="feature">
+
+        <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\andromeda.jpg"
+      
+
+        <div class="feature-text">
+            <h2>Andromeda Galaxy</h2>
+
+            <p>
+                The Andromeda Galaxy is the nearest major
+                galaxy to the Milky Way. It is also a
+                spiral galaxy and is located approximately
+                2.5 million light-years away from Earth.
+            </p>
+        </div>
+    </div>
+
+</div>
+</section>
+
+
+<!-- 4. SPACE EXPLORATION -->
+<section id="exploration">
+
+<div class="container">
+
+    <h1>Space Exploration</h1>
+
+    <p class="intro">
+        Space exploration allows scientists to study
+        distant planets, stars, and other celestial
+        objects. NASA has launched many important
+        missions to help us understand the universe.
+    </p>
+
+    <div class="feature">
+
+        <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\voyager.jpg"
+      
+
+        <div class="feature-text">
+            <h2>1. Voyager 1 Mission</h2>
+
+            <p>
+                Launched in 1977, Voyager 1 is a NASA
+                spacecraft designed to explore the outer
+                Solar System. It studied Jupiter and Saturn
+                before continuing into interstellar space.
+                It became the first spacecraft to enter
+                interstellar space.
+            </p>
+        </div>
+    </div>
+
+    <div class="feature">
+
+        <img src="E:\OneDrive - DEPARTMENT OF EDUCATION\WEBPAGE_naiarajeyel,abtgalaxy_dec\Images\mission.jpg"
+       
+
+        <div class="feature-text">
+            <h2>2. Artemis Program</h2>
+
+            <p>
+                NASA's Artemis program aims to return
+                humans to the Moon and establish a
+                foundation for future exploration.
+                It also helps prepare for future
+                human missions to Mars.
+            </p>
+        </div>
+    </div>
+
+</div>
+</section>
+
+
+<section id="trivia">
+
+<div class="container">
+
+    <h1>Space Trivia ✦</h1>
+
+    <p class="intro">
+        Think you know everything about space?
+        Discover a fascinating fact about our universe!
+    </p>
+
+    <div class="trivia-box">
+
+        <h2>Did You Know?</h2>
+
+        <p>
+            A day on Venus is longer than its year!
+            Venus takes about 243 Earth days to rotate
+            once on its axis, but only about 225 Earth
+            days to complete one orbit around the Sun.
+        </p>
+
+        <button class="main-btn"
+        onclick="showAnswer()">
+            Discover More ✦
+        </button>
+
+        <p id="answer">
+            Isn't that amazing? Venus rotates very
+            slowly and in the opposite direction
+            compared with most planets!
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+
+<footer>
+    <p>✦ BEYOND THE STARS ✦</p>
+    <p>Explore. Discover. Dream Beyond.</p>
+    <p>© 2026 Beyond the Stars | Educational Website</p>
+</footer>
+
+
+<!-- JAVASCRIPT FOR INTERACTIVE NAVIGATION -->
+<script>
+
+function showSection(sectionId) {
+
+    // Hide all sections
+    const sections = document.querySelectorAll("section");
+
+    sections.forEach(section => {
+        section.classList.remove("active");
+    });
+
+    // Show selected section
+    document.getElementById(sectionId).classList.add("active");
+
+    // Update active navigation button
+    const links = document.querySelectorAll(".nav-links a");
+
+    links.forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + sectionId) {
+            link.classList.add("active");
+        }
+    });
+
+    // Return to top of page
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Navigation button actions
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        const sectionId = this.getAttribute("href").substring(1);
+
+        showSection(sectionId);
+
+    });
+
+});
+
+// Space trivia button
+function showAnswer() {
+
+    const answer = document.getElementById("answer");
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+    } else {
+        answer.style.display = "block";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+
